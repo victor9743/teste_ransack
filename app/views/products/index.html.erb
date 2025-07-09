@@ -1,0 +1,35 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Products" %>
+
+<h1>Products</h1>
+<%= search_form_for @q, url: products_path, method: :get do |f| %>
+  <div>
+    <%= f.label :nome_cont, "Nome contém:" %>
+    <%= f.search_field :nome_cont %>
+  </div>
+
+  <div>
+    <%= f.label :valor_gteq, "Preço mínimo:" %>
+    <%= f.number_field :valor_gteq %>
+  </div>
+
+  <div>
+    <%= f.label :valor_lteq, "Preço máximo:" %>
+    <%= f.number_field :valor_lteq %>
+  </div>
+
+  <%= f.submit "Filtrar" %>
+<% end %>
+
+<div id="products">
+  <% @products.each do |product| %>
+    <%= render product %>
+    <p>
+      <%= link_to "Show this product", product %>
+    </p>
+  <% end %>
+  <%= paginate @products %>
+</div>
+
+<%= link_to "New product", new_product_path %>
