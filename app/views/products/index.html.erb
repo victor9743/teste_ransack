@@ -5,7 +5,7 @@
 <h1>Products</h1>
 <%= search_form_for @q, url: products_path, method: :get do |f| %>
   <div>
-    <%= f.label :nome_cont, "Nome contém:" %>
+    <%= f.label :nome_cont, "Nome:" %>
     <%= f.search_field :nome_cont %>
   </div>
 
